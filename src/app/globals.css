@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+.form-container {
+  margin: 100px auto;
+  padding: 40px;
+  width: 70%;
+  height: 70%;
+  min-width: 300px;
+  min-height: 100%;
+}
+.tab {
+  display: block; /* The current step is always visible */
+  min-height: 150px; /* Give it some height to prevent jumping */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+button {
+  color: #00baa7;
+  background-color: #ffffff;
+  border: 1px solid #00baa7;
+  padding: 10px 20px;
+  font-size: 17px;
+  font-family: Raleway;
+  cursor: pointer;
+  border-radius: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+button:hover {
+  background-color: #00baa7;
+  color: #ffffff;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+input.invalid {
+  background-color: #ffdddd;
+}
+
+input.valid {
+  border: 1px solid #00baa7;
+}
+
+.step {
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbbbbb;
+  border: none;
+  border-radius: 50%;
+  display: inline-block;
+  opacity: 0.5;
+}
+.step.active {
+  opacity: 1;
+}
+/* Mark the steps that are finished and valid: */
+.step.finish {
+  background-color: #00baa7;
 }
