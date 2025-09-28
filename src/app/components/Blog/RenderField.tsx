@@ -1,8 +1,11 @@
 import React from "react";
+import dynamic from "next/dynamic";
+
 import { LIST_CATEGORY } from "../../constants";
 import type { BlogData, FormField } from "../../types";
-import Select from "../Select";
-import TextArea from "../TextArea";
+
+const TextArea = dynamic(() => import("../TextArea"));
+const Select = dynamic(() => import("../Select"));
 
 const RenderField = (props: {
   field: FormField;
